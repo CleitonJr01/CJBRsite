@@ -55,8 +55,8 @@ Após publicar, confira o canonical e as imagens no domínio público. Cadastre 
 - `lib/quote.ts` monta o catálogo a partir dos preços em `data/landing.ts`, calcula em centavos e separa cobrança única da mensal. Itens com preço “a partir de” continuam identificados como estimativa.
 - `components/shop/quote-builder.tsx` permite selecionar/remover serviços, revisar valores e incluir observações. Um plano de site substitui outro; um mensal substitui outro. Pedidos no WhatsApp substitui Vitrine digital, que já está incluída.
 - Contato: `cjbrsites@gmail.com`. Gmail e aplicativo de e-mail recebem o mesmo resumo. O visitante revisa e envia; o site não dispara mensagens nem cobra pagamentos.
-- WhatsApp permanece “Em breve”. Para ativar, preencha `siteConfig.contact.whatsapp` com DDI, DDD e número, somente dígitos. O mesmo resumo será enviado ao link de conversa.
+- WhatsApp ativo: +55 (73) 98165-1862. Gmail e WhatsApp usam o mesmo resumo do orçamento, incluindo serviços, valores e observações. O visitante confere e envia a mensagem no aplicativo.
 - O seletor de tema segue inicialmente a preferência do dispositivo. O banner permite guardar tema e IDs dos serviços via armazenamento local. “Só o necessário” guarda apenas a decisão e remove preferências opcionais. Observações nunca são persistidas. Não há rastreadores de anúncios/analytics. Reabra o aviso no botão Cookies do rodapé.
 - Logo do cabeçalho: `public/images/cjbr-logo-transparent.webp`, com alpha real. A versão PNG transparente fica na mesma pasta. O original é preservado.
 - Nova logo baseada no favicon: `cjbr-logo-favicon.svg` / `.png` e `cjbr-logo-favicon-light.svg` / `.png`. A variante nova está disponível como arquivo; o cabeçalho continua com a marca anterior, agora transparente.
-- `npm test` verifica exclusividade, totais, estimativas, codificação dos contatos e ausência de número de WhatsApp. Build: `npm run build`. Tipos: `npm run typecheck`.
+- `npm test` verifica exclusividade, totais, estimativas, codificação dos contatos e fallback quando o número de WhatsApp não está configurado. Build: `npm run build`. Tipos: `npm run typecheck`.

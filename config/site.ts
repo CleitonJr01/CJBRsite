@@ -11,8 +11,8 @@ export const siteConfig = {
   features: { ads: false },
   contact: {
     email: "cjbrsites@gmail.com",
-    phone: "+55 00 00000-0000",
-    whatsapp: "",
+    phone: "+55 (73) 98165-1862",
+    whatsapp: "5573981651862",
     message: "Olá! Conheci a CJBR Sites e gostaria de conversar sobre um projeto para minha empresa.",
     address: "[Endereço da empresa]",
     hours: "[Horário de atendimento]",

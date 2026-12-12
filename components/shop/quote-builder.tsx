@@ -15,7 +15,7 @@ export function QuoteContactLinks({requireItems = false}:{requireItems?:boolean}
   const disabled=requireItems && !ids.length;
   return <div className="quote-contact-links">
     {disabled?<button className="button button-blue" disabled>Selecione um serviço para continuar</button>:<a className="button button-blue" href={links.gmail} target="_blank" rel="noopener noreferrer"><Mail size={18}/> {ids.length?"Abrir orçamento no Gmail":"Conversar pelo Gmail"}<ArrowUpRight size={17}/></a>}
-    {links.whatsapp && !disabled?<a className="button button-outline" href={links.whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={18}/> Enviar pelo WhatsApp</a>:<button className="button button-outline" disabled><MessageCircle size={18}/> WhatsApp — Em breve</button>}
+    {links.whatsapp && !disabled?<a className="button button-outline" href={links.whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={18}/> Enviar pelo WhatsApp</a>:<button className="button button-outline" disabled><MessageCircle size={18}/> {links.whatsapp ? "Selecione um serviço para enviar pelo WhatsApp" : "WhatsApp — Em breve"}</button>}
     {!disabled && <a className="text-link" href={links.email}>Usar outro aplicativo de e-mail <ArrowUpRight size={15}/></a>}
     <p className="sending-note">O texto abre preenchido. Confira e envie pelo seu aplicativo. Nenhuma mensagem é enviada automaticamente.</p>
   </div>;

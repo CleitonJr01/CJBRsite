@@ -4,7 +4,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { siteUrl } from "@/config/site";
 import { makeMetadata } from "@/lib/seo";
-import "./globals.css";
+import "../globals.css";
 
 export const metadata: Metadata = {
   ...makeMetadata(),

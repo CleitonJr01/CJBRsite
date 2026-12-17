@@ -1,0 +1,32 @@
+export const modelos = [
+  {
+    id: "essencial",
+    plano: "Essencial",
+    nome: "Café do Pátio",
+    abordagem: "Página única",
+    descricao: "Cardápio, apresentação e informações para visitar a cafeteria, reunidos em uma página.",
+    foto: "cafe.webp",
+    alt: "Café e croissant ao sol sobre uma mesa de madeira",
+    href: "/demos/cafe/index.html",
+  },
+  {
+    id: "profissional",
+    plano: "Profissional",
+    nome: "Pulso Pilates",
+    abordagem: "Site com 4 páginas",
+    descricao: "O visitante conhece o estúdio, compara modalidades e experimenta o fluxo de contato.",
+    foto: "pilates.webp",
+    alt: "Aluna no reformer e instrutora em um estúdio de Pilates",
+    href: "/modelos/profissional",
+  },
+  {
+    id: "completo",
+    plano: "Completo",
+    nome: "Vértice Arquitetura",
+    abordagem: "Portfólio navegável",
+    descricao: "Projetos com fotos em destaque, filtros por tipo de trabalho e páginas para explorar cada estudo.",
+    foto: "casa.webp",
+    alt: "Residência tropical com brises de madeira e piscina",
+    href: "/modelos/completo",
+  },
+] as const;

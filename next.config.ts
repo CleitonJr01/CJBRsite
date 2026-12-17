@@ -7,7 +7,21 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/downloads/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+      { source: "/esqueletos/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }] },
       { source: "/images/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
+    ];
+  },
+  async redirects() {
+    return [
+      { source: "/demos/cafe/:path*", destination: "/esqueletos/basico", permanent: false },
+      { source: "/modelos/profissional/:path*", destination: "/esqueletos/profissional", permanent: false },
+      { source: "/modelos/completo/:path*", destination: "/esqueletos/premium", permanent: false },
+    ];
+  },
+  async rewrites() {
+    return [
+      { source: "/esqueletos/:modelo(basico|profissional|premium)", destination: "/esqueletos/:modelo/index.html" },
+      { source: "/esqueletos/:modelo(profissional|premium)/:pagina(sobre|servicos|galeria|portfolio|depoimentos|faq|contato)", destination: "/esqueletos/:modelo/:pagina.html" },
     ];
   },
 };

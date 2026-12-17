@@ -60,3 +60,5 @@ Após publicar, confira o canonical e as imagens no domínio público. Cadastre 
 - Logo do cabeçalho: `public/images/cjbr-logo-transparent.webp`, com alpha real. A versão PNG transparente fica na mesma pasta. O original é preservado.
 - Nova logo baseada no favicon: `cjbr-logo-favicon.svg` / `.png` e `cjbr-logo-favicon-light.svg` / `.png`. A variante nova está disponível como arquivo; o cabeçalho continua com a marca anterior, agora transparente.
 - `npm test` verifica exclusividade, totais, estimativas, codificação dos contatos e fallback quando o número de WhatsApp não está configurado. Build: `npm run build`. Tipos: `npm run typecheck`.
+
+Os modelos em `public/esqueletos` são prévias dos originais Básico, Profissional e Premium. Para atualizar uma prévia, rode `node scripts/exportar-esqueleto.mjs .. basico` (ou `profissional`, ou `premium`) com as dependências da CJBR instaladas. O exportador prepara cópias estáticas, identifica o modelo, desativa o envio de dados e mantém os originais separados.

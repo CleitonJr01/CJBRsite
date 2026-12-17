@@ -24,7 +24,7 @@ document.querySelectorAll('[data-whatsapp]').forEach((link) => {
     link.href = '/esqueletos/basico#contato';
     link.removeAttribute('target');
     link.removeAttribute('rel');
-    link.setAttribute('aria-label', `${link.textContent.trim()} — configure o WhatsApp em js/main.js`);
+    if (link.classList.contains('whatsapp-float')) link.hidden = true;
   }
 });
 
@@ -98,7 +98,7 @@ menuButton.addEventListener('click', () => {
 });
 
 menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
-document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMenu(); });
+document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') { closeMenu(); menuButton.focus(); } });
 document.addEventListener('click', (event) => {
   if (!menu.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
 });

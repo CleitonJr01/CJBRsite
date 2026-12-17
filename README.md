@@ -62,3 +62,5 @@ Após publicar, confira o canonical e as imagens no domínio público. Cadastre 
 - `npm test` verifica exclusividade, totais, estimativas, codificação dos contatos e fallback quando o número de WhatsApp não está configurado. Build: `npm run build`. Tipos: `npm run typecheck`.
 
 Os modelos em `public/esqueletos` são prévias dos originais Básico, Profissional e Premium. Para atualizar uma prévia, rode `node scripts/exportar-esqueleto.mjs .. basico` (ou `profissional`, ou `premium`) com as dependências da CJBR instaladas. O exportador prepara cópias estáticas, identifica o modelo, desativa o envio de dados e mantém os originais separados.
+
+As imagens dos cards são capturas reais das páginas iniciais dos modelos, salvas em `public/images/modelos/`. Ao atualizar a abertura de um modelo, recapture a página no navegador e atualize seu WebP.

@@ -41,7 +41,7 @@ async function prefixarImagens(diretorio) {
 try {
   let resultado = temporario;
   if (id === "basico") {
-    for (const arquivo of ["index.html", "css", "images", "js", "favicon"]) {
+    for (const arquivo of ["index.html", "css", "images", "js", "favicon", "fonts"]) {
       await cp(join(fonte, arquivo), join(temporario, arquivo), { recursive: true });
     }
     await editar("index.html", (texto) => texto
@@ -63,10 +63,13 @@ try {
     };\n`);
     for (const pastaCodigo of ["app", "components", "config", "data"]) await prefixarImagens(pastaCodigo);
     await editar("app/layout.tsx", (texto) => texto
-      .replace('<body>', `<body>${faixa.replace('class=', 'className=')}`)
+      .replace(/<body(?:\s+[^>]*)?>/, (body) => `${body}${faixa.replace('class=', 'className=')}`)
       .replace('<html lang="pt-BR">', `<html lang="pt-BR"><head><style>{${JSON.stringify(estilo.slice(7, -8))}}</style></head>`)
       .replace("...makeMetadata(),", `...makeMetadata(), title: "Esqueleto ${nome} | CJBR Sites", robots: { index: false, follow: true },`)
       .replace("= pageMetadata()", `= { ...pageMetadata(), title: "Esqueleto ${nome} | CJBR Sites", robots: { index: false, follow: true } }`));
+    if (id === "profissional") {
+      await editar("lib/metadata.ts", (texto) => texto.replace("robots: { index: true", "robots: { index: false"));
+    }
     if (id === "premium") {
       for (const arquivo of ["app/api", "app/robots.ts", "app/sitemap.ts"]) {
         await rm(join(temporario, arquivo), { recursive: true, force: true });

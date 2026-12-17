@@ -33,7 +33,6 @@ export const siteConfig = {
   navigation: [
     { label: "Soluções", href: "/#solucoes" },
     { label: "Planos", href: "/#planos" },
-    { label: "Modelos de site", href: "/#demonstracoes" },
     { label: "Hospedagem", href: "/#hospedagem" },
     { label: "Como funciona", href: "/#processo" },
     { label: "Dúvidas", href: "/#duvidas" },

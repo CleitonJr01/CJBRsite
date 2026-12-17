@@ -20,6 +20,7 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return [
+      { source: "/esqueletos/premium/projetos/:projeto([a-z0-9-]+)", destination: "/esqueletos/premium/projetos/:projeto.html" },
       { source: "/esqueletos/:modelo(basico|profissional|premium)", destination: "/esqueletos/:modelo/index.html" },
       { source: "/esqueletos/:modelo(profissional|premium)/:pagina(sobre|servicos|galeria|portfolio|depoimentos|faq|contato)", destination: "/esqueletos/:modelo/:pagina.html" },
     ];

@@ -8,7 +8,7 @@ export const modelosDeSite = [
   {
     nome: "Profissional",
     caminho: "/esqueletos/profissional",
-    imagem: "/images/modelos/profissional.webp?v=20261218-2",
+    imagem: "/images/modelos/profissional.webp?v=20261218-profissional",
     alt: "Página inicial do modelo Profissional",
   },
   {

@@ -16,13 +16,15 @@ const nextConfig: NextConfig = {
       { source: "/demos/cafe/:path*", destination: "/esqueletos/basico", permanent: false },
       { source: "/modelos/profissional/:path*", destination: "/esqueletos/profissional", permanent: false },
       { source: "/modelos/completo/:path*", destination: "/esqueletos/premium", permanent: false },
+      { source: "/esqueletos/profissional/galeria", destination: "/esqueletos/profissional/servicos?origem=galeria", permanent: true },
+      { source: "/esqueletos/profissional/galeria.html", destination: "/esqueletos/profissional/servicos?origem=galeria", permanent: true },
     ];
   },
   async rewrites() {
     return [
       { source: "/esqueletos/premium/projetos/:projeto([a-z0-9-]+)", destination: "/esqueletos/premium/projetos/:projeto.html" },
       { source: "/esqueletos/:modelo(basico|profissional|premium)", destination: "/esqueletos/:modelo/index.html" },
-      { source: "/esqueletos/:modelo(profissional|premium)/:pagina(sobre|servicos|galeria|portfolio|depoimentos|faq|contato)", destination: "/esqueletos/:modelo/:pagina.html" },
+      { source: "/esqueletos/:modelo(profissional|premium)/:pagina(sobre|servicos|portfolio|depoimentos|faq|contato)", destination: "/esqueletos/:modelo/:pagina.html" },
     ];
   },
 };

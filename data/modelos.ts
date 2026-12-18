@@ -1,9 +1,9 @@
 export const modelosDeSite = [
   {
-    nome: "Básico",
+    nome: "Essencial",
     caminho: "/esqueletos/basico",
-    imagem: "/images/modelos/basico.webp?v=20261218-2",
-    alt: "Página inicial do modelo Básico",
+    imagem: "/images/modelos/basico.webp?v=20261218-essencial",
+    alt: "Página inicial do modelo Essencial",
   },
   {
     nome: "Profissional",

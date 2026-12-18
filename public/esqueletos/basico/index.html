@@ -17,10 +17,10 @@
     <link rel="stylesheet" href="css/visit-process.css">
     <script src="js/main.js" defer></script>
     <script src="js/visit-process.js" defer></script>
-    <title>Esqueleto Básico | CJBR Sites</title>
+    <title>Esqueleto Essencial | CJBR Sites</title>
   </head>
-  <body>
-<div class="cjbr-template-bar"><span>Esqueleto Básico · Prévia do modelo original</span><a href="/#demonstracoes">Voltar aos modelos da CJBR</a></div>
+  <body data-preview>
+<div class="cjbr-template-bar"><span>Esqueleto Essencial · Prévia do modelo original</span><a href="/#demonstracoes">Voltar aos modelos da CJBR</a></div>
     <a class="skip-link" href="/esqueletos/basico#conteudo">Pular para o conteúdo</a>
 
     <div id="inicio" aria-hidden="true"></div>
@@ -42,7 +42,7 @@
           <a href="/esqueletos/basico#galeria">Exemplos</a>
           <a href="/esqueletos/basico#diferenciais">Como funciona</a>
           <a href="/esqueletos/basico#perguntas">Dúvidas</a>
-          <a class="button button-outline" data-whatsapp data-whatsapp-label="Abrir WhatsApp" href="/esqueletos/basico#contato">Contato</a>
+          <a class="button button-outline" href="/esqueletos/basico#contato">Contato</a>
         </nav>
       </div>
     </header>
@@ -52,9 +52,10 @@
         <div class="hero-inner">
           <div class="hero-copy">
             <h1 id="hero-title">Reparos e manutenção</h1>
-            <p>Da porta que emperra à prateleira que falta, cuidamos de pequenos reparos e instalações em casa ou no trabalho.</p>
+            <p>Fazemos reparos e instalações no local, em casa ou no trabalho. Você recebe o escopo do serviço antes de combinar a visita.</p>
+            <p class="hero-area" data-service-area hidden></p>
             <div class="hero-actions">
-              <a class="button button-primary ts-button" data-whatsapp data-whatsapp-label="Pedir pelo WhatsApp" href="/esqueletos/basico#contato">Pedir orçamento</a>
+              <a class="button button-primary ts-button" href="/esqueletos/basico#contato">Pedir orçamento</a>
               <a class="text-link" href="/esqueletos/basico#servicos">Ver serviços</a>
             </div>
           </div>
@@ -81,7 +82,7 @@
               </summary>
               <div class="service-detail">
                 <p>Ajustamos portas que arrastam e consertamos dobradiças, puxadores e outras peças de uso diário.</p>
-                <a class="text-link" data-whatsapp data-service-subject="Pequenos reparos" href="/esqueletos/basico#contato">Consultar reparos</a>
+                <a class="text-link" data-service-subject="Pequenos reparos" href="/esqueletos/basico#contato">Consultar reparos</a>
               </div>
             </details>
             <details class="service-card" id="servico-instalacoes">
@@ -93,7 +94,7 @@
               </summary>
               <div class="service-detail">
                 <p>Montamos e fixamos acessórios, prateleiras e suportes. No primeiro contato, diga o que você quer instalar e em qual local.</p>
-                <a class="text-link" data-whatsapp data-service-subject="Instalações" href="/esqueletos/basico#contato">Consultar instalações</a>
+                <a class="text-link" data-service-subject="Instalações" href="/esqueletos/basico#contato">Consultar instalações</a>
               </div>
             </details>
             <details class="service-card" id="servico-manutencao">
@@ -105,7 +106,7 @@
               </summary>
               <div class="service-detail">
                 <p>Verificamos sinais de desgaste e indicamos quais ajustes e reparos podem ser programados.</p>
-                <a class="text-link" data-whatsapp data-service-subject="Manutenção preventiva" href="/esqueletos/basico#contato">Consultar manutenção</a>
+                <a class="text-link" data-service-subject="Manutenção preventiva" href="/esqueletos/basico#contato">Consultar manutenção</a>
               </div>
             </details>
           </div>
@@ -147,25 +148,12 @@
         </div>
       </section>
 
-      <section class="section about-section" id="sobre" aria-labelledby="sobre-title">
-        <div class="container about-grid">
-          <h2 id="sobre-title">Atendimento no local</h2>
-          <div class="about-examples">
-            <div>
-              <h3>Em casa</h3>
-              <p>De trocar puxadores desgastados a montar acessórios que você comprou.</p>
-            </div>
-            <div>
-              <h3>No trabalho</h3>
-              <p>Da instalação de suportes à revisão dos móveis que a equipe usa todos os dias.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section class="section process-section" id="diferenciais" aria-labelledby="diferenciais-title">
         <div class="container section-split">
-          <h2 id="diferenciais-title">Como funciona a visita</h2>
+          <div class="section-heading" id="sobre">
+            <h2 id="diferenciais-title">Como funciona a visita</h2>
+            <p>Em casa, podemos trocar puxadores ou montar os acessórios que você comprou. No trabalho, instalamos suportes e revisamos os móveis de uso diário.</p>
+          </div>
           <div class="visit-process">
             <div class="visit-layout" data-visit-process>
               <div class="visit-relay" hidden>
@@ -222,16 +210,7 @@
         <div class="container contact-grid">
           <div>
             <h2 id="contato-title">Peça um orçamento</h2>
-            <p class="contact-subject" id="contact-subject" hidden><span>Serviço escolhido</span> <strong></strong></p>
-          </div>
-          <div class="contact-prep">
-            <h3>Inclua no primeiro contato</h3>
-            <ul>
-              <li>O serviço de que você precisa.</li>
-              <li>O local do atendimento.</li>
-              <li>Os horários em que você pode receber a equipe.</li>
-            </ul>
-            <p id="contact-placeholder">Os canais de contato ainda não foram configurados nesta prévia.</p>
+            <p class="contact-intro">Conte o que precisa, onde será o serviço e os horários em que você pode receber a equipe.</p>
             <dl class="contact-details" hidden>
               <div hidden><dt>WhatsApp</dt><dd><a data-contact="whatsapp"></a></dd></div>
               <div hidden><dt>Telefone</dt><dd><a data-contact="phone"></a></dd></div>
@@ -246,6 +225,30 @@
               </div>
             </div>
           </div>
+          <form class="quote-form" id="formulario" method="post" aria-describedby="quote-note">
+            <fieldset disabled>
+              <legend class="sr-only">Dados do orçamento</legend>
+              <div class="quote-fields">
+                <label>Nome <input name="name" autocomplete="name" required minlength="2" maxlength="100"></label>
+                <label>Telefone com DDD <input name="phone" type="tel" autocomplete="tel" required maxlength="25"></label>
+                <label>Serviço
+                  <select name="service" required>
+                    <option value="">Escolha o serviço</option>
+                    <option>Pequenos reparos</option>
+                    <option>Instalações</option>
+                    <option>Manutenção preventiva</option>
+                    <option>Outro ou mais de um serviço</option>
+                  </select>
+                </label>
+                <label>Bairro e cidade <input name="location" required maxlength="120"></label>
+                <label class="quote-message">O que precisa ser feito? <textarea name="message" rows="4" required minlength="10" maxlength="2000"></textarea></label>
+              </div>
+              <p id="quote-note">Prévia do formulário. Use dados fictícios.</p>
+              <button class="button button-primary" type="submit">Testar formulário</button>
+            </fieldset>
+            <noscript><p>Ative o JavaScript para usar este formulário.</p></noscript>
+            <p id="quote-status" role="status"></p>
+          </form>
           <div class="map-section" id="localizacao" hidden>
             <h3>Localização</h3>
             <div class="map-frame" id="map-container"></div>

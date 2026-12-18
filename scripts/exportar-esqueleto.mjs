@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 const site = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const origem = resolve(process.argv[2] ?? join(site, ".."));
 const destinos = {
-  basico: ["Basico", "Básico"],
+  basico: ["Basico", "Essencial"],
   profissional: ["Profissional", "Profissional"],
   premium: ["Premium", "Premium"],
 };
@@ -83,9 +83,8 @@ try {
     await editar("index.html", (texto) => texto
       .replace("<head>", `<head>\n<meta name="robots" content="noindex, follow">\n<base href="${prefixo}/">\n${estilo}`)
       .replace(/<title>.*?<\/title>/, `<title>Esqueleto ${nome} | CJBR Sites</title>`)
-      .replace("<body>", `<body>\n${faixa}`)
+      .replace("<body>", `<body data-preview>\n${faixa}`)
       .replace(/href="#/g, `href="${prefixo}#`));
-    await editar("js/main.js", (texto) => texto.replace("link.href = '#contato'", `link.href = '${prefixo}#contato'`));
   } else {
     for (const arquivo of ["app", "components", "config", "data", "lib", "public", "package.json", "tsconfig.json", "next-env.d.ts", "postcss.config.mjs"]) {
       await cp(join(fonte, arquivo), join(temporario, arquivo), { recursive: true });

@@ -4,6 +4,8 @@ const siteConfig = {
   phone: '[TELEFONE]',
   email: '[EMAIL]',
   address: '[ENDEREÇO]',
+  serviceArea: '', // Bairros ou cidades atendidos.
+  contactEndpoint: '', // Endpoint HTTPS que aceita POST JSON.
   googleMapsEmbed: '[GOOGLE_MAPS_EMBED]', // URL do atributo src do iframe do Google Maps.
   instagram: '[INSTAGRAM]',
   facebook: '[FACEBOOK]'
@@ -13,6 +15,11 @@ const isFilled = (value) => typeof value === 'string' && value.trim() !== '' && 
 const digitsOnly = (value) => value.replace(/\D/g, '');
 const whatsappNumber = digitsOnly(siteConfig.whatsapp);
 const hasWhatsapp = isFilled(siteConfig.whatsapp) && /^\d{10,15}$/.test(whatsappNumber);
+const serviceArea = document.querySelector('[data-service-area]');
+if (isFilled(siteConfig.serviceArea)) {
+  serviceArea.textContent = `Atendemos em ${siteConfig.serviceArea}.`;
+  serviceArea.hidden = false;
+}
 
 function whatsappUrl(subject) {
   if (!hasWhatsapp) return null;
@@ -33,7 +40,6 @@ document.querySelectorAll('[data-whatsapp]').forEach((link) => {
 });
 
 const contactList = document.querySelector('.contact-details');
-const fallback = document.querySelector('#contact-placeholder');
 const contactLinks = {
   whatsapp: whatsappUrl(),
   phone: isFilled(siteConfig.phone) && digitsOnly(siteConfig.phone).length >= 8 ? `tel:${siteConfig.phone.replace(/[^\d+]/g, '')}` : null,
@@ -51,24 +57,69 @@ document.querySelectorAll('[data-contact]').forEach((link) => {
   }
   link.closest('div').hidden = false;
   contactList.hidden = false;
-  fallback.hidden = true;
 });
 
-const contactSubject = document.querySelector('#contact-subject');
+const quoteForm = document.querySelector('#formulario');
+const quoteFields = quoteForm.querySelector('fieldset');
+const quoteStatus = document.querySelector('#quote-status');
+const quoteNote = document.querySelector('#quote-note');
+const quoteButton = quoteForm.querySelector('button');
+const endpoint = !document.body.hasAttribute('data-preview') && /^https:\/\/[^\s/]+/i.test(siteConfig.contactEndpoint)
+  ? siteConfig.contactEndpoint
+  : null;
 const emailContact = document.querySelector('[data-contact="email"]');
-document.querySelectorAll('[data-whatsapp]').forEach((link) => {
-  if (link.hash !== '#contato' || link.hidden) return;
+document.querySelectorAll('[data-service-subject]').forEach((link) => {
   link.addEventListener('click', () => {
     const subject = link.dataset.serviceSubject;
-    contactSubject.querySelector('strong').textContent = subject ?? '';
-    contactSubject.hidden = !subject;
+    quoteForm.elements.service.value = subject;
+    quoteStatus.textContent = '';
     if (contactLinks.email) {
-      emailContact.href = subject
-        ? `${contactLinks.email}?subject=${encodeURIComponent(subject)}`
-        : contactLinks.email;
+      emailContact.href = `${contactLinks.email}?subject=${encodeURIComponent(subject)}`;
     }
   });
 });
+
+quoteForm.addEventListener('input', (event) => {
+  if (event.target.name === 'phone') event.target.setCustomValidity('');
+  quoteStatus.textContent = '';
+});
+quoteForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const phone = quoteForm.elements.phone;
+  if (!/^\d{10,13}$/.test(digitsOnly(phone.value))) {
+    phone.setCustomValidity('Informe um telefone com DDD.');
+    phone.reportValidity();
+    return;
+  }
+  if (!endpoint) {
+    quoteStatus.textContent = 'Teste concluído. Nenhum dado foi enviado.';
+    quoteForm.reset();
+    return;
+  }
+  const payload = Object.fromEntries(new FormData(quoteForm));
+  quoteFields.disabled = true;
+  quoteStatus.textContent = 'Enviando pedido…';
+  try {
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (!response.ok) throw new Error('Falha no envio');
+    quoteForm.reset();
+    quoteStatus.textContent = 'Pedido enviado. A equipe responderá pelo telefone informado.';
+  } catch {
+    quoteStatus.textContent = 'Não foi possível enviar o pedido. Tente novamente.';
+  } finally {
+    quoteFields.disabled = false;
+    quoteButton.focus({ preventScroll: true });
+  }
+});
+if (endpoint) {
+  quoteNote.textContent = 'Todos os campos são obrigatórios.';
+  quoteButton.textContent = 'Enviar pedido';
+}
+quoteFields.disabled = false;
 
 function expandService(fragment) {
   const details = document.getElementById(fragment.slice(1));
@@ -94,7 +145,6 @@ if (isFilled(siteConfig.address)) {
   address.textContent = siteConfig.address;
   address.closest('div').hidden = false;
   contactList.hidden = false;
-  fallback.hidden = true;
 }
 
 document.querySelectorAll('[data-social]').forEach((link) => {
@@ -108,7 +158,6 @@ document.querySelectorAll('[data-social]').forEach((link) => {
     link.rel = 'noopener noreferrer';
     link.hidden = false;
     link.closest('.social-section').hidden = false;
-    fallback.hidden = true;
   } catch {
     // O canal aparece após receber uma URL válida.
   }
@@ -127,7 +176,6 @@ if (isFilled(siteConfig.googleMapsEmbed)) {
       iframe.allowFullscreen = true;
       document.querySelector('#map-container').replaceChildren(iframe);
       document.querySelector('#localizacao').hidden = false;
-      fallback.hidden = true;
     }
   } catch {
     // O mapa aparece após receber uma URL de incorporação válida.

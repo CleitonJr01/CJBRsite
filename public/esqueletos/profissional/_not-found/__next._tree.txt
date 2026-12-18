@@ -1,3 +1,4 @@
+:HL["/esqueletos/profissional/_next/static/media/27538f59ef026f29-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/esqueletos/profissional/_next/static/media/8760c4774489e4ba-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/esqueletos/profissional/_next/static/css/8c08d1c001151274.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"_not-found","param":null,"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"x75hskfbypyxpJkPxdElK"}
+:HL["/esqueletos/profissional/_next/static/css/c23a62f427c09e04.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"_not-found","param":null,"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"WvLKkv55np-OOq-aGytUh"}

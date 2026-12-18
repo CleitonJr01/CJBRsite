@@ -1,0 +1,178 @@
+/*
+ * Page side-by-side, adapted for three panels from Transitions.dev.
+ * https://github.com/Jakubantalik/transitions.dev/blob/main/skills/transitions-dev/08-page-side-by-side.md
+ *
+ * MIT License for the Transitions.dev snippets in this template.
+ *
+ * Copyright (c) 2026 Jakub Antalík
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ * THE SOFTWARE.
+ */
+
+.visit-process {
+  --page-slide-dur: 250ms;
+  --page-fade-dur: 250ms;
+  --page-slide-distance: 8px;
+  --page-blur: 3px;
+  --page-stagger: 0ms;
+  --page-exit-enabled: 1;
+  --page-slide-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --page-fade-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --page-scale: .985;
+  --visit-route-active: #8b621d;
+  --visit-hub-size: 38px;
+  container-type: inline-size;
+}
+
+.t-page-slide {
+  position: relative;
+  display: grid;
+  overflow: clip;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--sand);
+  border-radius: 6px;
+}
+
+.t-page-slide .t-page {
+  --t-page-from-x: var(--page-slide-distance);
+  /* Shared grid area reserves enough height for the longest step. */
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: center;
+  gap: .35rem;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(1rem, 2.4vw, 1.6rem);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(calc(var(--t-page-from-x) * var(--page-exit-enabled))) scale(var(--page-scale));
+  filter: blur(calc(var(--page-blur) * var(--page-exit-enabled)));
+  transition:
+    opacity var(--page-fade-dur) var(--page-fade-ease),
+    transform var(--page-slide-dur) var(--page-slide-ease),
+    filter var(--page-slide-dur) var(--page-slide-ease);
+  will-change: opacity, transform, filter;
+}
+
+.t-page-slide .t-page[data-side="before"] {
+  --t-page-from-x: calc(var(--page-slide-distance) * -1);
+}
+
+.t-page-slide .t-page[data-visible] { visibility: visible; }
+.t-page-slide .t-page p { margin: 0; }
+.t-page-slide .t-page:focus-visible { outline-offset: -4px; }
+
+.t-page-slide[data-page="1"] .t-page[data-page-id="1"],
+.t-page-slide[data-page="2"] .t-page[data-page-id="2"],
+.t-page-slide[data-page="3"] .t-page[data-page-id="3"] {
+  z-index: 1;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0) scale(1);
+  filter: blur(0);
+  transition-delay: var(--page-stagger);
+}
+
+.visit-relay {
+  display: grid;
+  grid-template-columns: clamp(60px, 8vw, 78px) minmax(0, 1fr);
+  align-items: stretch;
+  margin-bottom: 1rem;
+}
+
+.visit-relay__diagram { position: relative; display: flex; align-items: center; }
+.visit-relay__hub {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--visit-hub-size);
+  height: var(--visit-hub-size);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--ink);
+}
+.visit-relay__hub svg { width: 22px; height: 22px; }
+
+.visit-relay__wires {
+  position: absolute;
+  inset: 0 0 0 var(--visit-hub-size);
+  width: calc(100% - var(--visit-hub-size));
+  height: 100%;
+  overflow: visible;
+  stroke: var(--line);
+  stroke-width: 1.4;
+  pointer-events: none;
+}
+.visit-relay__wires [data-active] { stroke: var(--visit-route-active); stroke-width: 2; }
+.visit-relay__pulse {
+  opacity: 0;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-dasharray: .22 1;
+  stroke-linecap: round;
+}
+
+.visit-relay__tabs { display: grid; grid-auto-rows: 1fr; }
+.visit-relay__tabs button {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  min-height: 46px;
+  margin-block: 3px;
+  padding: .45em .65em;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: .9375rem;
+  font-weight: 750;
+  line-height: 1.25;
+  text-align: left;
+}
+.visit-relay__tabs button:hover { border-color: var(--ink); }
+.visit-relay__tabs button[aria-selected="true"] { border-color: var(--ink); background: var(--ink); color: var(--inverse); }
+.visit-relay__tabs button:focus-visible { outline-color: var(--ink); }
+.visit-relay__tabs button span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 1.75em;
+  min-height: 1.75em;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+.visit-relay__tabs button[aria-selected="true"] span { border-color: var(--accent); background: var(--accent); color: var(--ink); }
+
+@container (min-width: 33rem) {
+  .visit-layout[data-ready] {
+    display: grid;
+    grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+    gap: 1rem;
+  }
+
+  .visit-relay { margin: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-page-slide .t-page { transition: none !important; }
+}

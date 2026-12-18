@@ -1,6 +1,6 @@
 const siteConfig = {
   whatsapp: '[WHATSAPP]', // DDI, DDD e número.
-  whatsappMessage: 'Olá! Vim pelo site e gostaria de mais informações.',
+  whatsappMessage: 'Olá! Gostaria de pedir um orçamento.',
   phone: '[TELEFONE]',
   email: '[EMAIL]',
   address: '[ENDEREÇO]',
@@ -28,6 +28,7 @@ document.querySelectorAll('[data-whatsapp]').forEach((link) => {
   link.href = url;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
+  if (link.dataset.whatsappLabel) link.textContent = link.dataset.whatsappLabel;
   link.hidden = false;
 });
 
@@ -137,10 +138,21 @@ document.querySelector('#current-year').textContent = new Date().getFullYear();
 
 const menuButton = document.querySelector('.menu-toggle');
 const menu = document.querySelector('#menu-principal');
-const desktop = window.matchMedia('(min-width: 761px)');
+const mobileMenu = window.matchMedia('(max-width: 760px)');
+const reduceMenuMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-function setMenu(open) {
+function setMenu(open, animate = true) {
+  const wasOpen = menu.classList.contains('is-open');
+  if (!open && mobileMenu.matches && menu.contains(document.activeElement)) {
+    menuButton.focus({ preventScroll: true });
+  }
+  if (open || !animate || reduceMenuMotion.matches) {
+    menu.classList.remove('is-closing');
+  } else if (wasOpen && mobileMenu.matches) {
+    menu.classList.add('is-closing');
+  }
   menu.classList.toggle('is-open', open);
+  menu.inert = !open && mobileMenu.matches;
   menuButton.setAttribute('aria-expanded', String(open));
   menuButton.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
 }
@@ -149,7 +161,7 @@ menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () =
   setMenu(false);
   const fragment = link.hash.slice(1);
   const destination = link.origin === window.location.origin && fragment ? document.getElementById(fragment) : null;
-  if (!desktop.matches && destination) {
+  if (mobileMenu.matches && destination) {
     destination.tabIndex = -1;
     destination.focus({ preventScroll: true });
   }
@@ -162,41 +174,12 @@ document.addEventListener('keydown', (event) => {
 document.addEventListener('click', (event) => {
   if (!menu.contains(event.target) && !menuButton.contains(event.target)) setMenu(false);
 });
-desktop.addEventListener('change', () => setMenu(false));
+menu.addEventListener('transitionend', (event) => {
+  if (event.target === menu && event.propertyName === 'visibility') menu.classList.remove('is-closing');
+});
+reduceMenuMotion.addEventListener('change', (event) => {
+  if (event.matches) menu.classList.remove('is-closing');
+});
+mobileMenu.addEventListener('change', () => setMenu(false, false));
+setMenu(false);
 menu.closest('.site-header').classList.add('menu-ready');
-
-const stillMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const workSteps = document.querySelector('[data-steps]');
-if (workSteps && !stillMotion.matches && 'IntersectionObserver' in window) {
-  const entrance = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    workSteps.classList.add('is-in-view');
-    entrance.disconnect();
-  }, { threshold: .24 });
-  entrance.observe(workSteps);
-}
-
-const heroMotif = document.querySelector('.hero-motif');
-const useMotifLight = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-
-if (heroMotif) {
-  let lightFrame = 0;
-
-  function dimMotif() {
-    cancelAnimationFrame(lightFrame);
-    heroMotif.classList.remove('is-lit');
-  }
-
-  heroMotif.addEventListener('pointermove', (event) => {
-    if (!useMotifLight.matches || event.pointerType !== 'mouse') return;
-    cancelAnimationFrame(lightFrame);
-    lightFrame = requestAnimationFrame(() => {
-      const bounds = heroMotif.getBoundingClientRect();
-      heroMotif.style.setProperty('--light-x', `${event.clientX - bounds.left}px`);
-      heroMotif.style.setProperty('--light-y', `${event.clientY - bounds.top}px`);
-      heroMotif.classList.add('is-lit');
-    });
-  }, { passive: true });
-  heroMotif.addEventListener('pointerleave', dimMotif);
-  useMotifLight.addEventListener('change', dimMotif);
-}

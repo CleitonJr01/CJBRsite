@@ -32,7 +32,7 @@ async function adaptarCodigo(diretorio) {
   for (const entrada of await readdir(join(temporario, diretorio), { withFileTypes: true })) {
     const nomeArquivo = join(diretorio, entrada.name);
     if (entrada.isDirectory()) await adaptarCodigo(nomeArquivo);
-    else if (/\.tsx?$/.test(entrada.name)) {
+    else if (/\.(?:tsx?|css)$/.test(entrada.name)) {
       await editar(nomeArquivo, (texto) => texto
         .replace(/(["'`])(\/(?:images\/|favicon\.svg))/g, `$1${prefixo}$2`)
         .replace(/(import\s+\w+\s+from\s+)(["'])next\/link\2/g, '$1$2@/components/link-de-previa$2'));
@@ -111,10 +111,16 @@ try {
       for (const arquivo of ["app/api", "app/robots.ts", "app/sitemap.ts"]) {
         await rm(join(temporario, arquivo), { recursive: true, force: true });
       }
-      await editar("components/sections/contact-form.tsx", (texto) => texto
-        .replace(/    setState\("loading"\);[\s\S]*?\n  }\n  return/, '    setMessage("Prévia do esqueleto. Nenhuma mensagem foi enviada.");\n    setState("success");\n  }\n  return')
-        .replace("Ao enviar, você concorda em receber uma resposta ao seu contato.", "Formulário de prévia. Nenhum dado será enviado.")
-        .replace("Enviar mensagem <ArrowUpRight", "Testar formulário <ArrowUpRight"));
+      await editar("components/sections/contact-form.tsx", (texto) => {
+        const envio = /    setState\("loading"\);[\s\S]*?(?=\n  }\s*\n  return\b)/;
+        if (!envio.test(texto)) throw new Error("Não foi possível isolar o envio do formulário Premium para a prévia.");
+        const previa = texto
+          .replace(envio, '    setMessage("Prévia do esqueleto. Nenhuma mensagem foi enviada.");\n    setState("success");\n    setErrors({});\n    form.reset();')
+          .replace("Ao enviar, você concorda em receber uma resposta ao seu contato.", "Formulário de prévia. Nenhum dado será enviado.")
+          .replace("Enviar mensagem <ArrowUpRight", "Testar formulário <ArrowUpRight");
+        if (previa.includes('fetch("/api/contact"')) throw new Error("A prévia Premium ainda contém um envio real.");
+        return previa;
+      });
       await editar("app/[slug]/page.tsx", (texto) => texto
         .replace('href={`mailto:${siteConfig.contact.email}`}', 'href="#formulario-previa"')
         .replace('href={`https://wa.me/${siteConfig.contact.whatsapp}`}', 'href="#formulario-previa"')

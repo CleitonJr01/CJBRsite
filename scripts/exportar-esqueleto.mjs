@@ -8,7 +8,7 @@ const origem = resolve(process.argv[2] ?? join(site, ".."));
 const destinos = {
   basico: ["Basico", "Essencial"],
   profissional: ["Profissional", "Profissional"],
-  premium: ["Premium", "Premium"],
+  premium: ["Premium", "Completo"],
 };
 const id = process.argv[3];
 if (!Object.hasOwn(destinos, id)) {
@@ -20,7 +20,8 @@ const prefixo = `/esqueletos/${id}`;
 const publicacao = join(site, "public", "esqueletos", id);
 const temporario = await mkdtemp(join(site, "..", `.cjbr-esqueleto-${id}-`));
 const estilo = '<style>.cjbr-template-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;padding:10px clamp(16px,5vw,80px);background:#131b28;color:#fff;font:600 14px/1.45 system-ui,sans-serif}.cjbr-template-bar a{color:#fff;text-decoration:underline;text-underline-offset:3px}.cjbr-template-bar a:focus-visible{outline:2px solid #fff;outline-offset:4px}</style>';
-const faixa = `<div class="cjbr-template-bar"><span>Esqueleto ${nome} · Prévia do modelo original</span><a href="/#demonstracoes">Voltar aos modelos da CJBR</a></div>`;
+const legenda = id === "premium" ? "Plano Completo · Exemplo de site institucional" : `Esqueleto ${nome} · Prévia do modelo original`;
+const faixa = `<div class="cjbr-template-bar"><span>${legenda}</span><a href="/#demonstracoes">Voltar aos modelos da CJBR</a></div>`;
 
 async function editar(arquivo, transformar) {
   const caminho = join(temporario, arquivo);
@@ -101,7 +102,6 @@ try {
     await editar("app/layout.tsx", (texto) => texto
       .replace(/<body(?:\s+[^>]*)?>/, (body) => `${body}${faixa.replace('class=', 'className=')}`)
       .replace('<html lang="pt-BR">', `<html lang="pt-BR"><head><style>{${JSON.stringify(estilo.slice(7, -8))}}</style></head>`)
-      .replace("...makeMetadata(),", `...makeMetadata(), title: "Esqueleto ${nome} | CJBR Sites", robots: { index: false, follow: true },`)
       .replace("= pageMetadata()", `= { ...pageMetadata(), title: "Esqueleto ${nome} | CJBR Sites", robots: { index: false, follow: true } }`));
     if (id === "profissional") {
       await editar("lib/metadata.ts", (texto) => texto.replace("robots: { index: true", "robots: { index: false"));
@@ -110,28 +110,15 @@ try {
       for (const arquivo of ["app/api", "app/robots.ts", "app/sitemap.ts"]) {
         await rm(join(temporario, arquivo), { recursive: true, force: true });
       }
-      await editar("components/sections/contact-form.tsx", (texto) => {
-        const envio = /    setState\("loading"\);[\s\S]*?(?=\n  }\s*\n  return\b)/;
-        if (!envio.test(texto)) throw new Error("Não foi possível isolar o envio do formulário Premium para a prévia.");
-        const previa = texto
-          .replace(envio, '    setMessage("Prévia do esqueleto. Nenhuma mensagem foi enviada.");\n    setState("success");\n    setErrors({});\n    form.reset();')
-          .replace("Ao enviar, você concorda em receber uma resposta ao seu contato.", "Formulário de prévia. Nenhum dado será enviado.")
-          .replace("Enviar mensagem <ArrowUpRight", "Testar formulário <ArrowUpRight");
-        if (previa.includes('fetch("/api/contact"')) throw new Error("A prévia Premium ainda contém um envio real.");
-        return previa;
-      });
-      await editar("app/[slug]/page.tsx", (texto) => texto
-        .replace('href={`mailto:${siteConfig.contact.email}`}', 'href="#formulario-previa"')
-        .replace('href={`https://wa.me/${siteConfig.contact.whatsapp}`}', 'href="#formulario-previa"')
-        .replace('href="#formulario-previa" target="_blank" rel="noopener noreferrer"', 'href="#formulario-previa"')
-        .replace("<ContactForm />", '<div id="formulario-previa"><ContactForm /></div>'));
-      await editar("components/layout/footer.tsx", (texto) => texto
-        .replace('href={`mailto:${siteConfig.contact.email}`}', `href="${prefixo}/contato#formulario-previa"`)
-        .replace('href={`https://wa.me/${siteConfig.contact.whatsapp}`} target="_blank" rel="noopener noreferrer"', `href="${prefixo}/contato#formulario-previa"`));
-      await editar("config/site.ts", (texto) => texto.replace("https://instagram.com/", "#").replace("https://linkedin.com/", "#"));
     }
 
-    const ambiente = { ...process.env, NEXT_PUBLIC_SITE_URL: `https://www.cjbrsites.com${prefixo}`, NEXT_PUBLIC_CONTACT_ENDPOINT: "", NEXT_TELEMETRY_DISABLED: "1" };
+    const ambiente = {
+      ...process.env,
+      NEXT_PUBLIC_SITE_URL: `https://www.cjbrsites.com${prefixo}`,
+      NEXT_PUBLIC_CONTACT_ENDPOINT: "",
+      NEXT_PUBLIC_DEMONSTRATION: id === "premium" ? "1" : "",
+      NEXT_TELEMETRY_DISABLED: "1",
+    };
     const tipos = spawnSync(process.execPath, [join(site, "node_modules", "typescript", "bin", "tsc"), "--noEmit"], {
       cwd: temporario,
       stdio: "inherit",

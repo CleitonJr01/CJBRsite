@@ -12,9 +12,9 @@ export const modelosDeSite = [
     alt: "Página inicial do modelo Profissional",
   },
   {
-    nome: "Premium",
+    nome: "Completo",
     caminho: "/esqueletos/premium",
-    imagem: "/images/modelos/premium.webp?v=20261218-2",
-    alt: "Página inicial do modelo Premium",
+    imagem: "/images/modelos/premium.webp?v=20261218-trama",
+    alt: "Página inicial da Trama, exemplo de site institucional do Plano Completo",
   },
 ];

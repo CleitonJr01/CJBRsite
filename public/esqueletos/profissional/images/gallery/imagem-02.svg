@@ -1,1 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" role="img" aria-labelledby="title"><title id="title">[IMAGEM 02]</title><rect width="720" height="560" fill="#e9d9c7"/><path d="M0 0h375v560H0Z" fill="#d5bda8"/><circle cx="596" cy="137" r="94" fill="#f4bf65"/><path d="M62 560V123h265v437Z" fill="#f5eee1"/><path d="M113 560V167h163v393Z" fill="#d58466"/><path d="M169 560V230h53v330Z" fill="#f5d9b1"/><path d="M395 560V288c0-77 62-139 139-139s139 62 139 139v272Z" fill="#6e8e81"/><path d="M440 560V296c0-52 42-94 94-94s94 42 94 94v264Z" fill="#b9c9b8"/><path d="M0 510c140-47 272-44 376-13 108 32 219 28 344-17v80H0Z" fill="#23332f" opacity=".18"/><rect x="28" y="476" width="176" height="48" rx="24" fill="#23332f"/><text x="116" y="506" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="700" font-size="17" letter-spacing="2">[IMAGEM 02]</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="#aee1ca" stroke-opacity=".2"/></pattern>
+  </defs>
+  <path fill="#1b5547" d="M0 0h720v560H0z"/>
+  <path fill="url(#grid)" d="M0 0h720v560H0z"/>
+  <g fill="none" stroke-width="40" stroke-linecap="round">
+    <path d="M137 158h109c59 0 87 96 132 96h205" stroke="#8dceb1"/>
+    <path d="M137 280h94c62 0 81 68 140 68h212" stroke="#ccebd6"/>
+    <path d="M137 402h98c66 0 109-244 182-244h166" stroke="#f0d38c"/>
+  </g>
+  <g fill="#1b5547">
+    <circle cx="137" cy="158" r="7"/><circle cx="137" cy="280" r="7"/><circle cx="137" cy="402" r="7"/>
+    <circle cx="583" cy="254" r="7"/><circle cx="583" cy="348" r="7"/><circle cx="583" cy="158" r="7"/>
+  </g>
+</svg>

@@ -1,1 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" role="img" aria-labelledby="title"><title id="title">[IMAGEM 02]</title><rect width="720" height="560" fill="#e9d9c7"/><path d="M0 0h375v560H0Z" fill="#d5bda8"/><circle cx="596" cy="137" r="94" fill="#f4bf65"/><path d="M62 560V123h265v437Z" fill="#f5eee1"/><path d="M113 560V167h163v393Z" fill="#d58466"/><path d="M169 560V230h53v330Z" fill="#f5d9b1"/><path d="M395 560V288c0-77 62-139 139-139s139 62 139 139v272Z" fill="#6e8e81"/><path d="M440 560V296c0-52 42-94 94-94s94 42 94 94v264Z" fill="#b9c9b8"/><path d="M0 510c140-47 272-44 376-13 108 32 219 28 344-17v80H0Z" fill="#23332f" opacity=".18"/><rect x="28" y="476" width="176" height="48" rx="24" fill="#23332f"/><text x="116" y="506" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="700" font-size="17" letter-spacing="2">[IMAGEM 02]</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560">
+  <defs>
+    <pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M1 1h1m3 3h1" stroke="#53483b" stroke-opacity=".15" stroke-linecap="round"/>
+    </pattern>
+  </defs>
+  <path fill="#eee0cc" d="M0 0h720v560H0z"/>
+  <path d="M0 400 560 0h160v560H0z" fill="#f7edde"/>
+  <path d="M0 455h720v105H0z" fill="#d9b491"/>
+  <path d="M0 454h720m-720 11h720" stroke="#b98a66" stroke-width="3"/>
+  <path d="M146 323h425v22H146z" fill="#88553c" opacity=".13" transform="translate(8 12)"/>
+  <path d="M174 319v91l89-91m206 0v91l89-91" fill="none" stroke="#895039" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M130 316h461v23H130z" fill="#885039"/>
+  <path d="M130 310h461v16H130z" fill="#c98866"/>
+  <path d="M202 214h65v96h-65z" fill="#a35a43"/>
+  <path d="M218 221h2v82m14-82h2v82m14-82h2v82" stroke="#e6ae89" stroke-width="3"/>
+  <path d="M294 224h39v86h-39z" fill="#efce94"/>
+  <path d="M339 204h34v106h-34z" fill="#806c4e"/>
+  <path d="m401 306-23-80 30-8 22 82z" fill="#ae7751"/>
+  <path d="M476 283c0-25 17-42 44-42s44 17 44 42l-14 27h-60z" fill="#777d65"/>
+  <path d="M520 255c-12-34 19-64 39-64 1 22-12 54-39 64m-1 8c-7-38-31-51-56-51 4 26 25 46 56 51" fill="#8f9575"/>
+  <path d="M510 247h33" fill="none" stroke="#57634f" stroke-width="2" stroke-linecap="round"/>
+  <path fill="url(#grain)" d="M0 0h720v560H0z"/>
+</svg>

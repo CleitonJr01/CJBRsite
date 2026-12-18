@@ -1,1 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" role="img" aria-labelledby="title"><title id="title">[IMAGEM 03]</title><rect width="720" height="560" fill="#b9cbbd"/><circle cx="147" cy="129" r="90" fill="#f4ca7b"/><path d="M374 560V156c0-104 85-189 189-189s189 85 189 189v404Z" fill="#f1e6d5"/><path d="M428 560V155c0-74 60-135 135-135s135 61 135 135v405Z" fill="#dc8969"/><path d="M472 560V165c0-50 41-91 91-91s91 41 91 91v395Z" fill="#f0c4a9"/><path d="M520 560V174c0-24 19-43 43-43s43 19 43 43v386Z" fill="#718f84"/><path d="M0 560V398c79-68 166-81 259-46s141 102 179 208Z" fill="#e7dcc6"/><path d="M0 560V483c103-44 175-28 239 77Z" fill="#6a8c80"/><rect x="28" y="476" width="176" height="48" rx="24" fill="#23332f"/><text x="116" y="506" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="700" font-size="17" letter-spacing="2">[IMAGEM 03]</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560">
+  <defs>
+    <pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M1 1h1m3 3h1" stroke="#53483b" stroke-opacity=".14" stroke-linecap="round"/>
+    </pattern>
+    <clipPath id="glass">
+      <path d="M194 438V211a166 166 0 0 1 332 0v227z"/>
+    </clipPath>
+  </defs>
+  <path fill="#e9d2ae" d="M0 0h720v560H0z"/>
+  <path d="M159 457V211a201 201 0 0 1 402 0v246z" fill="#f9e9cc"/>
+  <path d="M175 457V211a185 185 0 0 1 370 0v246z" fill="#9d6246"/>
+  <g clip-path="url(#glass)">
+    <path fill="#cbd6c0" d="M194 29h332v409H194z"/>
+    <circle cx="423" cy="147" r="53" fill="#efca88"/>
+    <path d="M194 372c70-60 211-29 332-92v158H194z" fill="#92a384"/>
+    <path d="M194 400c92-44 172-29 332-69v107H194z" fill="#74856a"/>
+    <path d="M205 399 510 94m-285 330L539 110" stroke="#f7edcb" stroke-width="12" opacity=".35"/>
+  </g>
+  <path d="M194 253h332M360 50v390" stroke="#a4684b" stroke-width="15"/>
+  <path d="M194 252h332M360 50v390" stroke="#c18e63" stroke-width="5"/>
+  <path d="M353 300h13v28h-13z" fill="#e6bc78"/>
+  <path d="M359 309h22" stroke="#f1ce90" stroke-width="7" stroke-linecap="round"/>
+  <path d="M157 440h406v18H157z" fill="#8b523b"/>
+  <path d="M140 443h440v25H140z" fill="#b77953"/>
+  <path d="M140 464h440v12H140z" fill="#906041"/>
+  <path fill="url(#grain)" d="M0 0h720v560H0z"/>
+</svg>

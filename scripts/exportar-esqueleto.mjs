@@ -28,14 +28,50 @@ async function editar(arquivo, transformar) {
   await writeFile(caminho, transformar(original));
 }
 
-async function prefixarImagens(diretorio) {
+async function adaptarCodigo(diretorio) {
   for (const entrada of await readdir(join(temporario, diretorio), { withFileTypes: true })) {
     const nomeArquivo = join(diretorio, entrada.name);
-    if (entrada.isDirectory()) await prefixarImagens(nomeArquivo);
+    if (entrada.isDirectory()) await adaptarCodigo(nomeArquivo);
     else if (/\.tsx?$/.test(entrada.name)) {
-      await editar(nomeArquivo, (texto) => texto.replace(/(["'`])(\/(?:images\/|favicon\.svg))/g, `$1${prefixo}$2`));
+      await editar(nomeArquivo, (texto) => texto
+        .replace(/(["'`])(\/(?:images\/|favicon\.svg))/g, `$1${prefixo}$2`)
+        .replace(/(import\s+\w+\s+from\s+)(["'])next\/link\2/g, '$1$2@/components/link-de-previa$2'));
     }
   }
+}
+
+async function escreverLinkDePrevia() {
+  // A vitrine hospeda arquivos estáticos. Use navegação por documento para
+  // evitar que requisições RSC das prévias caiam no roteador da aplicação.
+  await writeFile(join(temporario, "components", "link-de-previa.tsx"), `import type { ComponentPropsWithRef } from "react";
+
+const base = ${JSON.stringify(prefixo)};
+
+type Valor = string | number | boolean;
+type Destino = string | { pathname: string; query?: Record<string, Valor | Valor[] | undefined>; hash?: string };
+type Props = Omit<ComponentPropsWithRef<"a">, "href"> & { href: Destino };
+
+function formatar(destino: Destino) {
+  if (typeof destino === "string") return destino;
+
+  const parametros = new URLSearchParams();
+  for (const [chave, valor] of Object.entries(destino.query ?? {})) {
+    if (valor === undefined) continue;
+    for (const item of Array.isArray(valor) ? valor : [valor]) parametros.append(chave, String(item));
+  }
+  const busca = parametros.size ? "?" + parametros.toString() : "";
+  const fragmento = destino.hash ? "#" + destino.hash.replace(/^#/, "") : "";
+  return destino.pathname + busca + fragmento;
+}
+
+export default function LinkDePrevia({ href, ...props }: Props) {
+  const endereco = formatar(href);
+  const caminho = endereco.split(/[?#]/, 1)[0];
+  const interno = caminho.startsWith("/") && !caminho.startsWith("//") && caminho !== base && !caminho.startsWith(base + "/");
+  const destino = interno ? base + (caminho === "/" ? endereco.slice(1) : endereco) : endereco;
+  return <a {...props} href={destino} />;
+}
+`);
 }
 
 try {
@@ -61,7 +97,8 @@ try {
       images: { unoptimized: true },
       experimental: { useTypeScriptCli: false },
     };\n`);
-    for (const pastaCodigo of ["app", "components", "config", "data"]) await prefixarImagens(pastaCodigo);
+    for (const pastaCodigo of ["app", "components", "config", "data"]) await adaptarCodigo(pastaCodigo);
+    await escreverLinkDePrevia();
     await editar("app/layout.tsx", (texto) => texto
       .replace(/<body(?:\s+[^>]*)?>/, (body) => `${body}${faixa.replace('class=', 'className=')}`)
       .replace('<html lang="pt-BR">', `<html lang="pt-BR"><head><style>{${JSON.stringify(estilo.slice(7, -8))}}</style></head>`)

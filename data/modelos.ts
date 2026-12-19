@@ -14,7 +14,7 @@ export const modelosDeSite = [
   {
     nome: "Completo",
     caminho: "/esqueletos/premium",
-    imagem: "/images/modelos/premium.webp?v=20261218-trama-operacao",
-    alt: "Página inicial da Trama, exemplo de site institucional do Plano Completo",
+    imagem: null,
+    alt: "",
   },
 ];

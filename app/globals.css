@@ -120,3 +120,19 @@ html[data-theme="dark"] .skip-link{background:var(--card);color:var(--ink)}
 @media(prefers-reduced-motion:no-preference){.plan-preview img{transition:transform 220ms cubic-bezier(.16,1,.3,1)}.plan-preview:hover img{transform:scale(1.028)}}
 
 .plan-preview-legenda{display:flex;align-items:center;min-height:44px;padding:.35rem .45rem}
+
+.plan-preview-trama {
+  display: grid;
+  place-content: center start;
+  gap: .55rem;
+  width: 100%;
+  height: 100%;
+  padding: .9rem 1rem;
+  color: #f6f0ff;
+  background:
+    linear-gradient(100deg, #10101b 19%, #171027e0 53%, transparent),
+    radial-gradient(ellipse at 85% 56%, #613fa9, transparent 65%),
+    radial-gradient(circle, #9a7ed2 1px, #1a142a 1.5px) 0 0 / 6px 6px;
+}
+.plan-preview-trama span { font-size: .69rem; font-weight: 750; color: #dbc5ff; }
+.plan-preview-trama strong { font-size: clamp(1rem, 1.85vw, 1.65rem); line-height: 1.14; letter-spacing: -.035em; }

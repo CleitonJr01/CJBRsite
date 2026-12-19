@@ -12,7 +12,7 @@ export const modelosDeSite = [
     alt: "Página inicial do modelo Profissional",
   },
   {
-    nome: "Completo",
+    nome: "Premium",
     caminho: "/esqueletos/premium",
     imagem: null,
     alt: "",

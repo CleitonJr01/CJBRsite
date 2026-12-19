@@ -32,7 +32,7 @@ Uma presença digital para apresentar seus serviços e facilitar o contato com s
 
 • Essencial: R$ 497
 • Profissional: R$ 797
-• Completo: R$ 1.197
+• Premium: R$ 1.197
 
 Criação com pagamento único: 50% no início e 50% na aprovação final. Domínio e hospedagem separados. Consulte os limites, prazos e condições de cada pacote.
 

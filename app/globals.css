@@ -121,18 +121,7 @@ html[data-theme="dark"] .skip-link{background:var(--card);color:var(--ink)}
 
 .plan-preview-legenda{display:flex;align-items:center;min-height:44px;padding:.35rem .45rem}
 
-.plan-preview-trama {
-  display: grid;
-  place-content: center start;
-  gap: .55rem;
-  width: 100%;
-  height: 100%;
-  padding: .9rem 1rem;
-  color: #f6f0ff;
-  background:
-    linear-gradient(100deg, #130e1e 19%, #1d122edf 48%, transparent),
-    repeating-radial-gradient(ellipse at 89% 33%, transparent 0 7px, #b07fd34d 8px, transparent 9px 11px),
-    radial-gradient(ellipse at 85% 56%, #512e77, #181020 70%);
-}
-.plan-preview-trama span { font-size: .69rem; font-weight: 750; color: #dbc5ff; }
-.plan-preview-trama strong { font: 400 clamp(1.35rem, 2.35vw, 2.2rem)/1 Georgia, serif; letter-spacing: -.045em; }
+.plan-preview-trama { width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.65rem;padding:5%;color:#081329;background:#f4f7fc url('/images/modelos/trama-v3.svg') no-repeat 105% 55% / 56% auto; }
+.plan-preview-trama span{font:bold .78rem/1 system-ui;color:#1644f4}
+.plan-preview-trama strong{font:750 clamp(1rem,1.65vw,1.65rem)/1.04 system-ui;letter-spacing:-.06em}
+.plan-preview-trama strong em{color:#1644f4;font:inherit}

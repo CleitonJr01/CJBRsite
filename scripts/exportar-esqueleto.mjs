@@ -8,7 +8,7 @@ const origem = resolve(process.argv[2] ?? join(site, ".."));
 const destinos = {
   basico: ["Basico", "Essencial"],
   profissional: ["Profissional", "Profissional"],
-  premium: ["Premium", "Completo"],
+  premium: ["Premium", "Premium"],
 };
 const id = process.argv[3];
 if (!Object.hasOwn(destinos, id)) {
@@ -16,12 +16,13 @@ if (!Object.hasOwn(destinos, id)) {
 }
 const [pasta, nome] = destinos[id];
 const fonte = join(origem, pasta);
+const dependencias = id === "premium" ? fonte : site;
 const prefixo = `/esqueletos/${id}`;
 const publicacao = join(site, "public", "esqueletos", id);
 const temporario = await mkdtemp(join(site, "..", `.cjbr-esqueleto-${id}-`));
 const estilo = '<style>.cjbr-template-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;padding:10px clamp(16px,5vw,80px);background:#131b28;color:#fff;font:600 14px/1.45 system-ui,sans-serif}.cjbr-template-bar a{color:#fff;text-decoration:underline;text-underline-offset:3px}.cjbr-template-bar a:focus-visible{outline:2px solid #fff;outline-offset:4px}</style>';
-const legenda = id === "premium" ? "Plano Completo · Exemplo de site institucional" : `Esqueleto ${nome} · Prévia do modelo original`;
-const faixa = `<div class="cjbr-template-bar"><span>${legenda}</span><a href="/#demonstracoes">Voltar aos modelos da CJBR</a></div>`;
+const legenda = id === "premium" ? "Plano Premium · Prévia" : `Esqueleto ${nome} · Prévia do modelo original`;
+const faixa = `<div class="cjbr-template-bar"><span>${legenda}</span><a href="/#demonstracoes">${id === "premium" ? "Voltar à CJBR" : "Voltar aos modelos da CJBR"}</a></div>`;
 
 async function editar(arquivo, transformar) {
   const caminho = join(temporario, arquivo);
@@ -33,7 +34,7 @@ async function adaptarCodigo(diretorio) {
   for (const entrada of await readdir(join(temporario, diretorio), { withFileTypes: true })) {
     const nomeArquivo = join(diretorio, entrada.name);
     if (entrada.isDirectory()) await adaptarCodigo(nomeArquivo);
-    else if (/\.(?:tsx?|css)$/.test(entrada.name)) {
+    else if (/\.(?:[jt]sx?|css)$/.test(entrada.name)) {
       await editar(nomeArquivo, (texto) => texto
         .replace(/(["'`])(\/(?:images\/|favicon\.svg))/g, `$1${prefixo}$2`)
         .replace(/(import\s+\w+\s+from\s+)(["'])next\/link\2/g, '$1$2@/components/link-de-previa$2'));
@@ -90,7 +91,7 @@ try {
     for (const arquivo of ["app", "components", "config", "data", "lib", "public", "package.json", "tsconfig.json", "next-env.d.ts", "postcss.config.mjs"]) {
       await cp(join(fonte, arquivo), join(temporario, arquivo), { recursive: true });
     }
-    await symlink(join(site, "node_modules"), join(temporario, "node_modules"), "dir");
+    await symlink(join(dependencias, "node_modules"), join(temporario, "node_modules"), "dir");
     await writeFile(join(temporario, "next.config.mjs"), `export default {
       output: "export",
       basePath: "${prefixo}",
@@ -119,14 +120,14 @@ try {
       NEXT_PUBLIC_DEMONSTRATION: id === "premium" ? "1" : "",
       NEXT_TELEMETRY_DISABLED: "1",
     };
-    const tipos = spawnSync(process.execPath, [join(site, "node_modules", "typescript", "bin", "tsc"), "--noEmit"], {
+    const tipos = spawnSync(process.execPath, [join(dependencias, "node_modules", "typescript", "bin", "tsc"), "--noEmit"], {
       cwd: temporario,
       stdio: "inherit",
       env: ambiente,
     });
     if (tipos.status !== 0) throw tipos.error ?? new Error(`Falha na verificação de tipos de ${nome}`);
 
-    const compilacao = spawnSync(process.execPath, [join(site, "node_modules", "next", "dist", "bin", "next"), "build", "--webpack"], {
+    const compilacao = spawnSync(process.execPath, [join(dependencias, "node_modules", "next", "dist", "bin", "next"), "build", "--webpack"], {
       cwd: temporario,
       stdio: "inherit",
       env: ambiente,

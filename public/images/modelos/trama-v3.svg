@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 620"><defs>
+<pattern id="mesh" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#2455cc" opacity=".23"/></pattern>
+<linearGradient id="face" x1="0" y1=".25" x2=".97" y2=".79"><stop stop-color="#b0e7ff"/><stop offset=".43" stop-color="#4b8aff"/><stop offset="1" stop-color="#1435e6"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#326aff"/><stop offset=".51" stop-color="#0f33de"/><stop offset=".52" stop-color="#061ba5"/><stop offset="1" stop-color="#2959ff"/></linearGradient>
+<linearGradient id="glass" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".6" stop-color="#c3e0ff" stop-opacity=".45"/><stop offset="1" stop-color="#709dff" stop-opacity=".75"/></linearGradient>
+<g id="plate" stroke-linejoin="round">
+<path d="M-158 0V24L0 111 158 24V0Z" fill="url(#edge)" stroke="#153ded" stroke-width="3"/>
+<path d="M-158 0L0 -87 158 0 0 87Z" fill="url(#face)" stroke="#cbf4ff" stroke-width="3"/>
+<path d="M-136 0L0 -75 136 0 0 75Z" fill="none" stroke="#fff" opacity=".7"/>
+<path d="M-141 22l63 35" stroke="#79edff" stroke-width="3"/>
+<path d="M101 43l37 -20" stroke="white" stroke-width="4" stroke-dasharray="4 5"/>
+</g>
+<g id="pin"><circle r="18" stroke="#3155fc" fill="#eff4ff" stroke-width="2"/><circle r="9" fill="#1644f4"/></g>
+
+</defs><path d="M40 219 393 12 741 212V396L404 606 40 450Z" fill="url(#mesh)"/>
+<g stroke="#9badde" stroke-width="1.2" fill="none"><path d="M32 368L443 140 747 312M47 263L481 503 746 356M104 429L423 605 683 460M65 308L473 82 720 218" stroke-dasharray="5 6"/><path d="M52 293L383 477 716 291 M220 400V244M539 413V221M380 531V55"/></g>
+<path d="M184 406L379 291 582 407 380 523Z" fill="#1b50f5" opacity=".09"/>
+<use href="#plate" transform="translate(380 366)"/>
+<g stroke="#2958f6" fill="none" stroke-width="3"><path d="M398 391L554 478 673 412V360M350 376L172 474 72 418V366M376 254L169 140H83M412 236L607 128H691" /><path d="M513 223L651 299 515 373M256 229L107 310 251 390" stroke-dasharray="7 7"/></g>
+<use href="#plate" transform="translate(380 304)"/>
+<use href="#plate" transform="translate(380 242)"/>
+<g transform="translate(380 181)" stroke-linejoin="round"><path d="M-158 0V12L0 99 158 12V0Z" fill="url(#glass)" stroke="#376aff" stroke-width="2"/><path d="M-158 0L0 -87 158 0 0 87Z" fill="url(#glass)" stroke="#527fff" stroke-width="2"/><path d="M-66 0L0 -36 66 0 0 36Z" fill="#1639e9" stroke="white" stroke-width="2"/><path d="M-33 0L0 -18 33 0 0 18Z" fill="#8cecff"/></g>
+<use href="#pin" x="83" y="140"/><use href="#pin" x="691" y="128"/><use href="#pin" x="673" y="360"/>
+<g fill="#0b162b" font-family="Figtree" font-weight="700" font-size="23"><text x="62" y="98">Loja</text><text x="622" y="87">Estoque</text><text x="598" y="325">Expedição</text></g>
+<g transform="translate(38 330)"><rect width="169" height="55" rx="8" fill="#0b162b"/><circle cx="23" cy="27" r="6" fill="#42ebc9"/><text x="42" y="35" font-size="21" font-family="monospace" fill="white">TR-1042</text></g>
+<g fill="#0a38fb"><circle cx="169" cy="140" r="5"/><circle cx="607" cy="128" r="5"/><circle cx="554" cy="478" r="5"/><circle cx="172" cy="474" r="5"/></g>
+</svg>

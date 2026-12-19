@@ -2,10 +2,11 @@ import type { NextConfig } from "next";
 
 const completeBase = "/esqueletos/premium";
 const completeRedirects = [
+  ["/sobre", "#empresa"],
   ["/faq", "/contato#faq"],
   ["/projetos/estudo-de-forma", "/projetos/controle-de-entregas"],
   ["/projetos/estudo-de-luz", "/projetos/solicitacoes-de-manutencao"],
-  ["/projetos/estudo-de-composicao", "/portfolio#capacidade-clinicas"],
+  ["/projetos/estudo-de-composicao", "/projetos/capacidade-clinicas"],
 ].flatMap(([legacy, target]) => ["", ".html"].map(extension => ({
   source: `${completeBase}${legacy}${extension}`,
   destination: `${completeBase}${target}`,
@@ -27,6 +28,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/demos/cafe/:path*", destination: "/esqueletos/basico", permanent: false },
       { source: "/modelos/profissional/:path*", destination: "/esqueletos/profissional", permanent: false },
+      { source: "/modelos/premium/:path*", destination: "/esqueletos/premium", permanent: false },
       { source: "/modelos/completo/:path*", destination: "/esqueletos/premium", permanent: false },
       { source: "/esqueletos/profissional/galeria", destination: "/esqueletos/profissional/servicos?origem=galeria", permanent: true },
       { source: "/esqueletos/profissional/galeria.html", destination: "/esqueletos/profissional/servicos?origem=galeria", permanent: true },

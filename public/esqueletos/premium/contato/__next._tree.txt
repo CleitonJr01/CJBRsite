@@ -1,5 +1,5 @@
 :HL["/esqueletos/premium/_next/static/media/8760c4774489e4ba-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/esqueletos/premium/_next/static/media/e6099e249fd938cc-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/esqueletos/premium/_next/static/css/9f547c6c205393e5.css","style"]
-:HL["/esqueletos/premium/_next/static/css/3bff3e623c1e35ef.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"slug","param":{"type":"d","key":"contato","siblings":["_not-found","_global-error","projetos"]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"5djvpQAklj8gEMIuSnpPl"}
+:HL["/esqueletos/premium/_next/static/css/b9654b07c648f831.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"slug","param":{"type":"d","key":"contato","siblings":["_not-found","_global-error","projetos"]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"5Gfs1UYVlzEJBHzw3eSVY"}

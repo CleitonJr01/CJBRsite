@@ -1,5 +1,5 @@
 :HL["/esqueletos/premium/_next/static/media/8760c4774489e4ba-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/esqueletos/premium/_next/static/media/e6099e249fd938cc-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/esqueletos/premium/_next/static/css/0dba5762ee5c0c2a.css","style"]
+:HL["/esqueletos/premium/_next/static/css/8840bb887c832a2c.css","style"]
 :HL["/esqueletos/premium/_next/static/css/4af424f3bf5fe001.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}},"staleTime":300,"buildId":"kgwx5s6VaW-yZrR2pTzNL"}
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}},"staleTime":300,"buildId":"gfBbiu68sdphiN8x1_qOB"}

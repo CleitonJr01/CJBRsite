@@ -130,9 +130,9 @@ html[data-theme="dark"] .skip-link{background:var(--card);color:var(--ink)}
   padding: .9rem 1rem;
   color: #f6f0ff;
   background:
-    linear-gradient(100deg, #10101b 19%, #171027e0 53%, transparent),
-    radial-gradient(ellipse at 85% 56%, #613fa9, transparent 65%),
-    radial-gradient(circle, #9a7ed2 1px, #1a142a 1.5px) 0 0 / 6px 6px;
+    linear-gradient(100deg, #130e1e 19%, #1d122edf 48%, transparent),
+    repeating-radial-gradient(ellipse at 89% 33%, transparent 0 7px, #b07fd34d 8px, transparent 9px 11px),
+    radial-gradient(ellipse at 85% 56%, #512e77, #181020 70%);
 }
 .plan-preview-trama span { font-size: .69rem; font-weight: 750; color: #dbc5ff; }
-.plan-preview-trama strong { font-size: clamp(1rem, 1.85vw, 1.65rem); line-height: 1.14; letter-spacing: -.035em; }
+.plan-preview-trama strong { font: 400 clamp(1.35rem, 2.35vw, 2.2rem)/1 Georgia, serif; letter-spacing: -.045em; }
